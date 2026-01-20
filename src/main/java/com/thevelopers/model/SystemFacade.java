@@ -24,14 +24,26 @@ public class SystemFacade {
   private User currentUser;
 
   public SystemFacade() {
-    this.users.put("marcos", new User("Gregs", "marcos", "123"));
-    this.users.put("isola", new User("Isis", "isola", "123"));
-    this.users.put("isis", new User("Isis Nascimento de Lavor", "isis", "123", new Doctor("Neurologista")));
-    this.users.put("gregs", new User("Marcos Gregory Rodrigues", "gregs", "123", new Doctor("Cardiologista")));
-    this.users.put("everton", new User("Everton da Cunha", "everton", "123", new Doctor("Psiquiatra")));
-    this.users.put("denilson", new User("Denilson Cordeiro", "denilson", "123", new Doctor("Clínico Geral")));
-    this.users.put("anny", new User("Anny Karolyne", "anny", "123", new Doctor("Otorrinolaringologista")));
+
+    User alvaro = User.builder()
+    .name("Álvaro Santos")
+    .login("alvaro")
+    .password("123")
+    .role(new Doctor("Cardiologista"))
+    .build();
+
+    users.put(alvaro.getLogin(), alvaro);
+
+    User taroba = User.builder()
+    .name("Taroba Santos")
+    .login("taroba")
+    .password("321")
+    .build();
+
+    users.put(taroba.getLogin(), taroba);
+
   }
+
 
   public Optional<User> getUser(String login) {
     User user = users.get(login);

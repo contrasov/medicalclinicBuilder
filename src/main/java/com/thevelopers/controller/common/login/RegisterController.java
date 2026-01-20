@@ -85,7 +85,13 @@ public class RegisterController {
     }
 
     UserRole role = speciality.isEmpty() ? new Patient() : new Doctor(speciality);
-    User user = new User(name, login, password, role);
+    User user = User.builder()
+      .name(name)
+      .login(login)
+      .password(password)
+      .role(role)
+      .build();
+
 
     System.out.println(role.getRoleName());
 
